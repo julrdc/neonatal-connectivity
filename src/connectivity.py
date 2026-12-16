@@ -21,17 +21,14 @@ def extract_connectivity_vector(mat_path: Path) -> np.ndarray:
 
     return corr[upper]
 
-def load_ic_folder(ic_folder: Path):
+def load_ics(folder: Path):
     features = []
     sub_ids = []
 
-    mat_files = sorted(
-        ic_folder.glob("Sub*.mat"),
-        key=lambda p: int(p.stem[3:])
-    )
+    mat_files = sorted(folder.glob("Sub*.mat"), key=lambda p: int(p.stem[3:]))
 
     if not mat_files:
-        raise ValueError(f"no subject files found in {ic_folder}")
+        raise ValueError(f"no subject files found in {folder}")
 
     for file in mat_files:
         vector = extract_connectivity_vector(file)
@@ -41,3 +38,15 @@ def load_ic_folder(ic_folder: Path):
 
     X = np.vstack(features)
     return X, sub_ids
+
+def get_ics(trial_dir: Path, max_ic: int):
+    folders = [
+        folder
+        for folder in trial_dir.iterdir()
+        if folder.is_dir()
+        and folder.name.startswith("IC")
+        and folder.name[2:].isdigit()
+        and int(folder.name[2:]) <= max_ic
+    ]
+
+    return sorted(folders, key=lambda folder: int(folder.name[2:]))
