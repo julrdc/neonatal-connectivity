@@ -1,7 +1,10 @@
 import argparse
+import numpy as np
 from pathlib import Path
 from src.connectivity import load_ic_folder
 from src.metadata import align_metadata
+from src.models import reg_models, class_models
+from src.evaluation import evaluate_model
 
 PROJECT_ROOT = Path(__file__).resolve().parent
 DATA_DIR = PROJECT_ROOT / "data"
@@ -36,6 +39,30 @@ def main():
     print(f"X shape: {X.shape}")
     print(f"age vector shape: {y_age.shape}")
     print(f"sex vector shape: {y_sex.shape}")
+
+    print("\nAGE:")
+
+    for name, model in reg_models().items():
+        scores = evaluate_model(
+            model, X, y_age, task="regression"
+        )
+
+        print(
+            f"{name}: mean r-squared = {np.mean(scores):.3f}, "
+            f"SD = {np.std(scores):.3f}"
+        )
+
+        print("\nSEX:")
+
+    for name, model in class_models().items():
+        scores = evaluate_model(
+            model, X, y_sex, task="classification"
+        )
+
+        print(
+            f"{name}: mean accuracy = {np.mean(scores):.3f}, "
+            f"SD = {np.std(scores):.3f}"
+        )
 
 if __name__ == "__main__":
     main()
