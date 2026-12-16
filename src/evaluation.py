@@ -31,7 +31,8 @@ def evaluate_model(model, X, y, task, n_splits=5):
     scores = cross_val_score(
         model, X, y,
         cv=cv,
-        scoring=scoring
+        scoring=scoring,
+        error_score="raise"
     )
 
     return scores

@@ -25,6 +25,7 @@ def main():
     results = []
 
     for trial in [1, 2]:
+        ref_subs = {}
         trial_dir = args.trials_dir / f"Trial{trial}"
         ics = get_ics(trial_dir, args.max_ic)
 
@@ -60,6 +61,16 @@ def main():
                 valid = metadata[column].notna().to_numpy()
                 X_task = X[valid]
                 y_task = metadata[column].to_numpy()[valid]
+                task_ids = tuple(metadata.loc[valid, "subject_id"])
+
+                if outcome not in ref_subs:
+                    ref_subs[outcome] = task_ids
+
+                elif task_ids != ref_subs[outcome]:
+                    raise ValueError(
+                        f"inconsistent subjects for {outcome} "
+                        f"in TRIAL {trial}, IC{ic_count}"
+                    )
 
                 print(f"\n{outcome}: {len(y_task)} subjects")
 
