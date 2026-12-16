@@ -2,11 +2,10 @@ import argparse
 import numpy as np
 import pandas as pd
 from pathlib import Path
-from src.connectivity import load_ics
+from src.connectivity import load_ics, get_ics
 from src.metadata import align_metadata, load_bsid
 from src.models import reg_models, class_models
 from src.evaluation import evaluate_model, perm_test
-from src.connectivity import get_ics
 
 def main():
     parser = argparse.ArgumentParser()
@@ -104,12 +103,3 @@ def main():
 
 if __name__ == "__main__":
     main()
-
-"""
-python3 run.py \
-    --trials-dir "/Volumes/taba/DATA" \
-    --demo-file "/Volumes/taba/INFO/demo-info.csv" \
-    --selection-file "/Volumes/taba/INFO/selected-subjects.csv" \
-    --max-ic 20 \
-    --bsid-file "/Volumes/taba/INFO/bsid-scores.csv"
-"""

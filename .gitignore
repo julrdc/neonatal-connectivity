@@ -221,3 +221,14 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+### ADDED BY ME
+# macOS files
+.DS_Store
+
+# Local research data
+data/
+*.mat
+demo-info.csv
+selected-subjects.csv
+bsid-scores.csv
